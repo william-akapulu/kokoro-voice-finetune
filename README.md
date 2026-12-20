@@ -6,17 +6,6 @@ The trainer picks the closest stock American voice, then trains two small adapte
 
 Tested on one NVIDIA L40S, where 400 steps take about 20 minutes. Python 3.10 to 3.12 (`kokoro==0.9.4` does not install on 3.13); the Modal image uses 3.11.
 
-## Samples
-
-From the run in the [blog post](https://blog.akapulu.com/p/kokoro-voice-finetune/): starter voice `am_eric`, 400 steps on one L40S. The step clips are the validation sentence synthesized with the weights at that step. ECAPA is cosine similarity to the reference.
-
-| Clip | Validation ECAPA |
-|---|---|
-| [Reference audio, 75 s](samples/reference.wav) | |
-| [Step 0, stock `am_eric`](samples/step_000.wav) | 0.246 |
-| [Step 200](samples/step_200.wav) | 0.771 |
-| [Step 400](samples/step_400.wav) | 0.789 |
-
 ## Install
 
 System dependency: `espeak-ng`.
