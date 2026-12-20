@@ -2,9 +2,20 @@
 
 Fine-tune [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) to a new speaker from one reference recording. No transcript is needed.
 
-The trainer picks the closest stock American voice, then trains two small adapters on its style vector plus a low learning-rate correction on the decoder, the generator, and the pitch and energy predictor. Each step, Kokoro speaks a sentence from `data/phoneme_count_to_chunks.json`, and the result is scored against a random 10 to 20 second slice of the reference (ECAPA and Resemblyzer for speaker match, CTC for intelligibility, UTMOSv2 for naturalness, and a pitch term measured on speech frames). Word timing stays Kokoro's own, because the duration path is frozen.
+The trainer picks the closest stock American voice, then trains two small adapters on its style vector plus a low learning-rate correction on the decoder, the generator, and the pitch and energy predictor. Each step samples a sentence from `data/phoneme_count_to_chunks.json` and runs Kokoro's forward pass to synthesize a 24 kHz waveform, which is scored against a random 10 to 20 second slice of the reference (ECAPA and Resemblyzer for speaker match, CTC for intelligibility, UTMOSv2 for naturalness, and a pitch term measured on speech frames). Word timing stays Kokoro's own, because the duration path is frozen.
 
 Tested on one NVIDIA L40S, where 400 steps take about 20 minutes. Python 3.10 to 3.12 (`kokoro==0.9.4` does not install on 3.13); the Modal image uses 3.11.
+
+## Samples
+
+From the run in the [blog post](https://blog.akapulu.com/p/kokoro-voice-finetune/): starter voice `am_eric`, 400 steps on one L40S. The step clips are the validation sentence synthesized with the weights at that step. ECAPA is cosine similarity to the reference.
+
+| Clip | Validation ECAPA |
+|---|---|
+| [Reference audio, 75 s](samples/reference.wav) | |
+| [Step 0, stock `am_eric`](samples/step_000.wav) | 0.246 |
+| [Step 200](samples/step_200.wav) | 0.771 |
+| [Step 400](samples/step_400.wav) | 0.789 |
 
 ## Install
 
