@@ -9,7 +9,6 @@ wandb/
 .wandb/
 *.pt
 *.wav
-!samples/*.wav
 .DS_Store
 .env
 .env.*
